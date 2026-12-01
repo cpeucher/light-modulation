@@ -24,6 +24,7 @@
       pdf-engine: xelatex
   ```
 
+- [ ] Have a global bibliography for the main text, but separate by chapter bibliographies for the appendices? 
 
 
 ## What we tried
