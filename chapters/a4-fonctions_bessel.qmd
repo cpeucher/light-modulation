@@ -1,0 +1,143 @@
+# Fonctions de Bessel {#sec-bessel}
+
+
+```{python}
+#| label: python_config
+#| include: true
+
+import numpy as np
+import scipy.special as sp
+import matplotlib.pyplot as plt
+
+plt.style.use('../physrev.mplstyle')
+plt.rcParams['figure.dpi'] = "200"
+
+```
+
+Nous rappelons dans cette annexes quelques propriétés utiles des fonctions de Bessel de première espèce et examinons les valeurs relatives de ces fonctions pour les premiers ordres.
+
+Ces résultats seront utiles lors des études de la modulation de phase et d'intensité en régime sinusoïdal (@sec-sine-mod) ainsi que de fréquence (@sec-fsk).
+
+## Fonctions de Bessel de 1^re^ espèce {#sec-bessel-first-kind}
+
+Les fonctions de Bessel de première espèce d'ordre $n  \in \mathbb{Z}$, notées $J_n\left(z\right)$ sont typiquement rencontrées, dans le contexte de la modulation, dans des développements d'exponentielles de fonctions trigonométriques (sinus ou cosinus).
+
+On représente sur la @fig-bessel-n-0-5 les fonctions de Bessel de 1^re^ espèce d'ordres $n = 0 \ldots 5$ pour un argument $x$ réel positif. 
+
+On a par ailleurs les propriétés suivantes :
+$$
+J_n\left(-z\right) = \left(-1\right)^n J_n\left(z\right),
+$${#eq-bessel-parity-integer}
+et
+$$
+J_{-n}\left(z\right) = \left(-1\right)^n J_n\left(z\right).
+$${#eq-besselj-pm-n-integer}
+pour $n \in \mathbb{Z}$.
+
+
+```{python}
+#| label: fig-bessel-n-0-5
+#| fig-cap: "Fonctions de Besseld de 1^re^ espèce d'ordres 0 à 5."
+#| fig-align: center
+
+fig_name = "fig-fsk-bessel-n-0-5"
+
+f, ax = plt.subplots(1, 1)
+
+xx = np.linspace(0, 6, 500)
+
+for nn in range(0,6,1):
+    ax.plot(xx, sp.jv(nn, xx), label="{:1d}".format(nn))
+
+ax.set_xlim(0, 6)
+ax.set_ylim(-0.5, 1.1)
+
+ax.set_xlabel(r'$x$')
+ax.set_ylabel(r'$J_n\left(x\right)$')
+
+ax.legend(ncol=3)
+ax.get_legend().set_title(r"$n$")  
+ax.grid()
+
+# plt.savefig(fig_name + '.png', dpi=600) 
+# plt.savefig(fig_name + '.pdf')
+```
+
+Il est également intéressant de représenter ces mêmes fonctions en échelle logarithmique. Nous représentons sur la @fig-bessel-n-0-5-log le module au carré $\left|J_n\left(x\right)\right|^2$ de ces même fonctions. Ce graphe permet, par exemple, d'estimer la puissance relative des différentes harmoniques lors d'une modulation de phase par un signal sinusoïdal.
+
+```{python}
+#| label: fig-bessel-n-0-5-log
+#| fig-cap: "Carré des fonctions de Besseld de 1^re^ espèce d'ordres 0 à 5 en échelle logarithmique."
+#| fig-align: center
+
+fig_name = "fig-fsk-bessel-n-0-5-log"
+
+f, ax = plt.subplots(1, 1)
+
+xx = np.linspace(1e-4, 6, 500)
+
+for nn in range(0,6,1):
+    ax.plot(xx, 10*np.log10(np.square(np.absolute(sp.jv(nn, xx)))), label="{:1d}".format(nn))
+
+ax.set_xlim(0, 6)
+ax.set_ylim(-50, 1)
+
+ax.set_xlabel(r'$x$')
+ax.set_ylabel(r'$\left|J_n\left(x\right)\right|^2$ (dB)')
+
+ax.legend(ncol=3)
+ax.get_legend().set_title(r"$n$")  
+ax.grid()
+
+# plt.savefig(fig_name + '.png', dpi=600) 
+# plt.savefig(fig_name + '.pdf')
+```
+
+
+
+## Développements de Jacobi-Anger {#sec-bessel-jacobi-anger}
+
+Pour $z \in \mathbb{C}$, nous avons les relations utiles suivantes :
+
+$$
+e^{j z\cos\theta} = \sum_{n=-\infty}^{+\infty} j^n J_n\left(z\right) e^{jn\theta},
+$${#eq-jacobi-anger-expjzcos1}
+
+$$
+e^{j z\cos\theta} = J_0\left(z\right) + 2\sum_{n=1}^{+\infty} j^n J_n\left(z\right) \cos\left(n\theta\right),
+$${#eq-jacobi-anger-expjzcos2}
+
+$$
+e^{\pm j z\sin\theta} = J_0\left(z\right) + 2\sum_{n=1}^{+\infty} J_{2n}\left(z\right)\cos\left(2n\theta\right) \pm 2j \sum_{n=0}^{+\infty} J_{2n+1}\left(z\right)\sin\left[\left(2n+1\right)\theta\right],
+$${#eq-jacobi-anger-exppmzsin}
+
+
+$$
+\sin\left(z \cos\theta\right) = 2 \sum_{n=0}^{+\infty} \left(-1\right)^n J_{2n+1}\left(z\right)\;\cos\left[\left(2n+1\right)\theta\right],
+$${#eq-jacobi-anger-sinzcos}
+
+$$
+\sin\left(z \sin\theta\right) = 2 \sum_{n=0}^{+\infty} J_{2n+1}\left(z\right)\;\sin\left[\left(2n+1\right)\theta\right],
+$${#eq-jacobi-anger-sinzsin}
+
+$$
+\cos\left(z\cos\theta\right) = J_0\left(z\right) + 2 \sum_{n=1}^{+\infty} \left(-1\right)^n J_{2n}\left(z\right)\cos\left(2n\theta\right),
+$${#eq-jacobi-anger-coszcos}
+
+$$
+\cos\left(z\sin\theta\right) = J_0\left(z\right) + 2\sum_{n=1}^{+\infty} J_{2n}\left(z\right) \cos\left(2n\theta\right).
+$${#eq-jacobi-anger-coszsin}
+
+Il en découle :
+
+$$
+\cos z = J_0\left(z\right) - 2 J_2\left(z\right) + 2 J_4\left(z\right) - 2 J_6\left(z\right) + \ldots
+$${#eq-bessel-cos-dev-even-bessj}
+et
+$$
+\sin z = 2 J_1\left(z\right) - 2 J_3\left(z\right) + 2 J_5\left(z\right) - 2 J_7\left(z\right) + \ldots
+$${#eq-bessel-sin-dev-even-bessj}
+
+
+
+

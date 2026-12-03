@@ -126,6 +126,9 @@ See [https://github.com/hosilva/physrev_mplstyle/tree/main](https://github.com/h
 ```{python}
 #| label: fig-test_matplotlib
 #| fig-cap: "A simple line plot generated with Matplotlib using `physrev.mplstyle` and `plt.rcParams` set to 150 dpi ."
+#| fig-align: center
+
+fig_name = "fig-test_matplotlib"
 
 
 import numpy as np
@@ -153,23 +156,15 @@ ax.legend(ncol=3)
 ax.get_legend().set_title(r"Values of $s$")  
 ax.grid()
 
-# For Mathematica default palette
-# filename = 'example'
-
-# For gnuplot default palette
-# filename = 'example_gp'
-
-# For README
-# plt.savefig(filename + '.png', dpi=600) 
-
-# For paper:
-# plt.savefig(filename + '.pdf')
+# plt.savefig(fig_name + '.png', dpi=600)
+# plt.savefig(fig_name + '.pdf')
 ```
 
 
 ```{python}
 #| label: fig-line-plot
 #| fig-cap: "We create a second plot without specifiying the styles and size options."
+#| fig-align: center
 
 
 x = np.linspace(0, 10, 100)
@@ -186,6 +181,7 @@ plt.show()
 ```{python}
 #| label: fig-line-plot3
 #| fig-cap: "We change the size option to 200 dpi"
+#| fig-align: center
 
 plt.rcParams['figure.dpi'] = "200"
 
@@ -265,6 +261,25 @@ It is possible to define the title:
 ::: {.callout-tip title="À retenir"}
 This is a callout with a title.
 :::
+
+
+We can also highlight some text: 
+
+D’ailleurs j’ai purement passé les jours mauvais,\
+Et je sais d’où je viens, si j’ignore où je vais.\
+L’orage des partis avec son [vent de flamme]{style="background-color: yellow;"}\
+Sans en altérer l’onde a remué mon âme.\
+Rien d’immonde en mon cœur, pas de limon impur\
+Qui n’attendît qu’un vent pour en troubler l’azur !
+
+
+```
+L’orage des partis avec son [vent de flamme]{style="background-color: yellow;"}
+```
+
+For this to also work in PDF rendering, use [Highlight Text](https://m.canouil.dev/quarto-highlight-text/) extension.
+
+
 
 ## Some fancy equations structures
 
