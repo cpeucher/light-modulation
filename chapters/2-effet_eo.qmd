@@ -81,7 +81,7 @@ est parallèle à $\vbh{u}$. La direction de propagation de l'énergie, est donc
 
 ### Description du milieu
 
-Nous considérons maintenant à des milieux présentant une anisotropie électrique. Toutes les autres propriétés (à savoir linéarité, homogénéité, nature diélectrique, non magnétique et sans pertes seront maintenues). Dans un tel milieu, les champs $\mbc{D}\rt$ et $\mbc{E}\rt$ ne sont plus parallèles, contrairement à ce qu'il se passait dans un milieu isotrope et qui était traduit par la relation constitutive @eq-constitutive-lhid-de. La nouvelle relation constitutive reliant le champ et le déplacement électrique s'écrira donc 
+Nous considérons maintenant des milieux présentant une anisotropie électrique. Toutes les autres propriétés (à savoir linéarité, homogénéité, nature diélectrique, non magnétique et sans pertes seront maintenues). Dans un tel milieu, les champs $\mbc{D}\rt$ et $\mbc{E}\rt$ ne sont plus parallèles, contrairement à ce qu'il se passait dans un milieu isotrope et qui était traduit par la relation constitutive @eq-constitutive-lhid-de. La nouvelle relation constitutive reliant le champ et le déplacement électrique s'écrira donc 
 $$
 \mbc{D} = \tensoruu{\epsilon}\;\mbc{E}
 $$ {#eq-constitutive-lhad-de} 
@@ -103,7 +103,7 @@ $$
                                  0     & n_y^2 & 0 \\
                                  0     & 0            & n_z^2
                         \end{pmatrix}.
-$$
+$${#eq-permittivity-tensor-principal-axes}
 Les directions définies par les vecteurs $\vbh{x}$, $\vbh{y}$ et  $\vbh{z}$ sont appelées les **axes principaux** du milieu. Les indices correspondants $n_x$, $n_y$, et $n_z$ sont appelés les **indices principaux}**. 
 
 On introduit parfois également le **tenseur imperméabilité**, noté $\tensoruu{\eta}$, qui est l'inverse du tenseur des permittivités diélectriques relatives. Dans la base  $\left(\vbh{x}, \vbh{y}, \vbh{z}\right)$, il s'écrit donc
@@ -144,7 +144,7 @@ En effet, un milieu anisotrope n'est pas caractérisé par un indice de réfract
 
 
 
-<!--
+
 
 Déterminer les valeurs possibles de l'indice $n$ ainsi que les amplitudes complexes $\vbh{D}$ telles que $\mbc{D}$ défini ci-dessus puisse être une solution au problème de propagation dans un milieu anisotrope.
 
@@ -165,14 +165,20 @@ Déterminer les valeurs possibles de l'indice $n$ ainsi que les amplitudes compl
 ## Équations de Maxwell
 
 Dans un milieu diélectrique linéaire, non magnétique, sans charges ni courants
-\begin{eqnarray*}
-  \frac{n}{c} \vbh{u}\times \vbh{E} &=& \vbh{B}\\
-  \frac{1}{\mu_0} \frac{n}{c} \vbh{u}\times \vbh{B} &=& -\vbh{D}\\
-  \vbh{u}\cdot \vbh{D} & = & 0\\
-  \vbh{u}\cdot \vbh{B} & = & 0
-\end{eqnarray*}
+
+$$
+\begin{aligned}
+  \frac{n}{c} \vbh{u}\times \vbh{E} &= \vbh{B}\\
+  \frac{1}{\mu_0} \frac{n}{c} \vbh{u}\times \vbh{B} &= -\vbh{D}\\
+  \vbh{u}\cdot \vbh{D} & =  0\\
+  \vbh{u}\cdot \vbh{B} & =  0
+\end{aligned}
+$${#eq-maxwell-complex-ld}
+
 
 Si le milieu est magnétique, (mais toutefois ne présente pas d'anisotropie magnétique), remplacer $\mu_0$ par $\mu = \mu_0 \mu_r$ où $\mu_r$ est la perméabilité relative.
+
+
 
 
 ### Configuration des champs 
@@ -181,10 +187,18 @@ Les équations de Maxwell et la définition du vecteur de Poynting complexe
 $$
 \vb{S}= \frac{1}{2} \vbh{E}\times\vbh{H}^*
 $$
-permettent d'établir la configuration relative des champs
+permettent d'établir la configuration relative des champs, représentée sur la @fig-field-configuration-anisotropic
+
+-->
+
+<!--
 
 
-("../figures/pdf/fig_field_configuration_anisotropic.pdf")
+![Configuration des champs lors de la propagation dans un milieu anisotrope.](../figures/fig_field_configuration_anisotropic){#fig-field-configuration-anisotropic fig-alt="alt"}
+
+
+
+
 
 Dans le cas isotrope  $\alpha = 0$
 
@@ -209,7 +223,7 @@ Dans le cas isotrope  $\alpha = 0$
 Pour une direction de propagation donnée $\vbh{u}$, on peut déterminer les valeurs possible de $n$ en résolvant **l'équation de Fresnel aux indices**.
 $$
 \sum_{i=x,y,z} \frac{n_i^2 \hat{u}_i^2}{n^2 - n_i^2} = 0
-$$
+$${#eq-surface-indices-fresnel}
 où les $\hat{u}_i$ sont les composantes du vecteur $\vbh{u}$ sur la base $\left(\vbh{x}, \vbh{y}, \vbh{z}\right)$
 
 Une visualisation géométrique des solutions peut se faire en introduisant la *\textcolor{Bittersweet}{surface des indices}* définie selon
@@ -226,13 +240,15 @@ $$
 $$
 C'est une surface à deux nappes telle que représentée dans le cas $n_z > n_y > n_x$
 
+![Représentation de la surface des indices... 1/4](../figures/fig_surface_indices_quarter_biaxial)
 
-("../figures/pdf/fig_surface_indices_quarter_biaxial.pdf")
 
 
 Représenter l'intersection de la surface des indices avec chacun des plans $x=0$, $y=0$ et $z=0$ aide à sa visualisation.
 
 Par exemple pour $x=0$
+
+
 \begin{eqnarray*}
   y^2 + z^2  &=& n_x^2 \\
   \frac{y^2}{n_z^2} + \frac{z^2}{n_y^2}&=& 1
@@ -346,12 +362,14 @@ $$
 
 
 
+-->
+
 
 
 
 ## Effet Pockels {#sec-aniso-pockels}
 
-Les propriétés d'anisotropie de certains matéraux peuvent être modifiées par des contraintes extérieures. 
+Les propriétés d'anisotropie de certains matériaux peuvent être modifiées par des contraintes extérieures. On parlera alors d'anisotropie induite.
 
 
 L'effet qui nous intéresse ici est l'anisotropie induite sous l'influence d'un champ électrique externe appliqué, connue sous le nom d'**effet électro-optique** ou **effet Pockels**.
@@ -360,7 +378,7 @@ L'effet qui nous intéresse ici est l'anisotropie induite sous l'influence d'un 
 
 
 
-# Effet Pockels
+<!--
 
 
 ## Rappel : ellipsoïde des indices

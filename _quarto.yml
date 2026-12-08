@@ -36,6 +36,11 @@ book:
     - chapters/4-modulateurs_integres.qmd
     - chapters/5-autres_methodes.qmd
     - references.qmd
+  appendices:
+    - chapters/a1-modulation-sinusoidale.qmd
+    - chapters/a2-modulateur_fsk.qmd
+    - chapters/a3-modele-mzm.qmd
+    - chapters/a4-fonctions_bessel.qmd
 bibliography: 
   #"references.bib"
   "C:/_cpeu/bibliographies/bibfiles/library.bib"
